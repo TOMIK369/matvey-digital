@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f0">
+  <title>Контур — проекты загородных домов | Демо MATVEY DIGITAL</title>
+  <meta name="description" content="Демонстрационный сайт строительной компании «Контур». Сравните три концепции загородных домов, изучите планировки и составьте черновик заявки на расчёт.">
+  <link rel="canonical" href="https://tomik369.github.io/matvey-digital/stroitelstvo/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Контур — загородные дома под ключ">
+  <meta property="og:description" content="Три архитектурные концепции с планировками и подбором параметров для расчёта. Демопроект MATVEY DIGITAL.">
+  <meta property="og:url" content="https://tomik369.github.io/matvey-digital/stroitelstvo/">
+  <meta property="og:image" content="https://tomik369.github.io/matvey-digital/stroitelstvo/assets/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Загородный дом с панорамными окнами в сосновом бору">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body id="top">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mark" viewBox="0 0 57 42"><path d="M2 40V18L22 2L42 18V40H31V18L42 9L55 19.5V40" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+    <symbol id="forward" viewBox="0 0 24 24"><path d="M2 12H21M13 4L21 12L13 20"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19"/></symbol>
+    <symbol id="plan" viewBox="0 0 24 24"><path d="M2.5 2.5H21.5V21.5H2.5ZM2.5 12H9M9 10V21.5M9 2.5V7M13 13H21.5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><path d="M2 4H22V20H2ZM2 17L9 10L18 20M14 15.5L18 11.5L22 15.5"/><circle cx="16.5" cy="8" r="1.5"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><path d="M7 7H21V22H7ZM3 17V2H17"/></symbol>
+  </svg>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="topbar">
+    <div class="shell mast">
+      <a href="#top" class="brand" aria-label="Контур, на главную"><svg aria-hidden="true"><use href="#mark"/></svg>Контур</a>
+      <nav id="navigation" aria-label="Разделы сайта">
+        <a href="#houses">Проекты домов</a>
+        <a href="#process">Этапы работы</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#brief" class="menu-brief">Заявка на расчёт</a>
+      </nav>
+      <a href="#brief" class="header-cta"><span>Заявка на расчёт</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <button type="button" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-label="Загородные дома" aria-roledescription="Карусель">
+      <div class="panorama">
+        <img id="panorama" fetchpriority="high" src="assets/bor.webp" srcset="assets/bor-960.webp 960w, assets/bor.webp 1672w" sizes="(max-width: 760px) 920px, (max-width:1250px) 1260px, 100vw" width="1672" height="941" alt="Одноэтажный дом с панорамным фронтоном в сосновом бору">
+      </div>
+      <div class="hero-inner shell">
+        <div class="hero-message">
+          <h1>Загородные<br>дома под ключ</h1>
+          <p>Проектируем и строим дома для жизни круглый год. Подбираем планировку под вашу семью и&nbsp;участок.</p>
+          <a class="button cream" href="#houses">Выбрать проект<svg class="icon down" aria-hidden="true"><use href="#forward"/></svg></a>
+        </div>
+        <div class="gallery">
+          <div class="slide-count" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
+          <a href="#houses" class="slide-label" aria-live="polite" aria-atomic="true"><span id="slide-name">Дом «Бор»</span><span id="slide-area">112 м²</span></a>
+          <div class="gallery-controls">
+            <button type="button" id="prev" aria-label="Предыдущий дом"><svg class="icon back" aria-hidden="true"><use href="#forward"/></svg></button>
+            <button type="button" id="next" aria-label="Следующий дом"><svg class="icon" aria-hidden="true"><use href="#forward"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="shell">Для переключения проектов и подготовки заявки включите JavaScript в браузере.</p></noscript>
+    <section class="shell section houses" id="houses" aria-labelledby="houses-title">
+      <div class="intro">
+        <h2 id="houses-title">Проекты домов</h2>
+        <p>Сравните планировки и выберите основу для своего дома. Размеры и состав комнат можно изменить.</p>
+      </div>
+      <div class="selector" role="group" aria-label="Выберите проект">
+        <button type="button" aria-pressed="true" data-project="bor" aria-controls="model"><span>Бор</span><small>112 м²</small></button>
+        <button type="button" aria-pressed="false" data-project="bereg" aria-controls="model"><span>Берег</span><small>154 м²</small></button>
+        <button type="button" aria-pressed="false" data-project="lug" aria-controls="model"><span>Луг</span><small>188 м²</small></button>
+      </div>
+      <div class="split model" id="model">
+        <div class="gallery-panel">
+          <div class="project-image" id="visual">
+            <img id="detail" loading="lazy" src="assets/bor.webp" srcset="assets/bor-960.webp 960w, assets/bor.webp 1672w" sizes="(max-width: 760px) 920px, (max-width:1250px) 1260px, 100vw" width="1672" height="941" alt="Визуализация дома «Бор»">
+            <img id="drawing" src="assets/bor.svg" width="820" height="590" hidden alt="Схема дома «Бор»">
+          </div>
+          <div class="views" role="group" aria-label="Вид проекта">
+            <button type="button" id="facade" aria-pressed="true" aria-controls="visual"><svg class="icon" aria-hidden="true"><use href="#photo"/></svg>Фасад</button>
+            <button type="button" id="floor" aria-pressed="false" aria-controls="visual"><svg class="icon" aria-hidden="true"><use href="#plan"/></svg>Планировка</button>
+            <button type="button" id="upstairs" hidden aria-pressed="false" aria-controls="visual">2 этаж</button>
+          </div>
+        </div>
+        <div class="sheet">
+          <div class="project-info" aria-live="polite" aria-atomic="true">
+            <h3 id="house-name">Бор</h3>
+            <p id="house-copy">Компактный дом для небольшой семьи. Гостиная с высоким потолком выходит на террасу, а две спальни отделены от общей зоны.</p>
+            <dl class="facts">
+              <div><dt>Площадь дома</dt><dd id="metric-area">112 м²</dd></div>
+              <div><dt>Этажи</dt><dd id="metric-levels">1</dd></div>
+              <div><dt>Спальни</dt><dd id="metric-beds">2</dd></div>
+              <div><dt>Особенность</dt><dd id="metric-feature">Высокий потолок</dd></div>
+            </dl>
+          </div>
+          <a class="button clay" id="pick" href="#brief">Выбрать этот дом<svg aria-hidden="true" class="icon"><use href="#forward"/></svg></a>
+        </div>
+      </div>
+      <p class="footnote">Все три дома — демонстрационные концепции. Визуализации и схемы показывают идею проекта.</p>
+    </section>
+    <section class="process section" id="process" aria-labelledby="process-title">
+      <div class="shell split">
+        <div class="steps">
+          <h2 id="process-title">От участка<br>до новоселья</h2>
+          <details open>
+            <summary><span>01</span>Участок и планировка</summary>
+            <p>Уточняем, где хочется встречать утро, нужен ли кабинет и сколько будет спален. На плане участка отмечаем подъезд, стороны света и вид из окон.</p>
+          </details>
+          <details>
+            <summary><span>02</span>Проект и смета</summary>
+            <p>Согласуем фасады, материалы и планировку. Отдельно показываем, что входит в каждую стадию работ и что потребуется для подключения коммуникаций.</p>
+          </details>
+          <details>
+            <summary><span>03</span>Строительство</summary>
+            <p>Готовим площадку, закладываем фундамент, возводим стены и крышу. Вместе с заказчиком принимаем каждый этап до перехода к следующему.</p>
+          </details>
+          <details>
+            <summary><span>04</span>Отделка и передача дома</summary>
+            <p>Если выбрана отделка под ключ, завершаем монтаж инженерных систем и чистовые работы. Проверяем дом вместе по списку и передаём документы.</p>
+          </details>
+        </div>
+        <img loading="lazy" decoding="async" src="assets/inside-960.webp" srcset="assets/inside-640.webp 640w, assets/inside-960.webp 960w, assets/inside.webp 1122w" sizes="(max-width: 760px) 92vw, (max-width: 1500px) 45vw, 660px" alt="Гостиная со светлой деревянной отделкой и видом на сосны" width="1122" height="1402">
+      </div>
+    </section>
+    <section class="section brief" id="brief" aria-labelledby="brief-title">
+      <div class="shell split">
+        <div class="brief-intro">
+          <p class="kicker">Демонстрационная форма</p>
+          <h2 id="brief-title">Заявка <br>на расчёт</h2>
+          <p>Выберите параметры будущего дома. Получится текст, который можно отредактировать и скопировать.</p>
+          <p class="disclaimer">Данные остаются на этой странице. Заявка никуда не отправляется, стоимость не рассчитывается автоматически.</p>
+        </div>
+        <form id="config" autocomplete="off">
+          <div class="inputs">
+            <label>Проект
+              <select id="type">
+                <option value="bor">Бор</option>
+                <option value="bereg">Берег</option>
+                <option value="lug">Луг</option>
+                <option value="custom">Свой вариант</option>
+              </select>
+            </label>
+            <label>Площадь, м²
+              <input id="metres" type="number" inputmode="numeric" min="40" max="500" step="1" value="112" required aria-describedby="range">
+              <span id="range">От 40 до 500 м²</span>
+            </label>
+            <label>Участок
+              <select id="land">
+                <option>Уже есть</option>
+                <option>В процессе выбора</option>
+                <option>Помогите подобрать</option>
+              </select>
+            </label>
+            <label>Начало работ
+              <select id="when">
+                <option>Пока не определено</option>
+                <option>В течение 3 месяцев</option>
+                <option>В течение полугода</option>
+                <option>В следующем году</option>
+              </select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Комплектация</legend>
+            <div class="packages">
+              <label><input type="radio" name="pack" checked value="Под ключ"><span>Под ключ</span></label>
+              <label><input type="radio" name="pack" value="Тёплый контур"><span>Тёплый контур</span></label>
+              <label><input type="radio" name="pack" value="Только проект"><span>Только проект</span></label>
+            </div>
+            <p id="package-copy" aria-live="polite">Готовый дом с инженерными системами и чистовой отделкой.</p>
+          </fieldset>
+          <button type="submit" class="button cream" id="prepare" disabled>Подготовить заявку<svg aria-hidden="true" class="icon"><use href="#forward"/></svg></button>
+        </form>
+        <div id="result" role="region" tabindex="-1" aria-labelledby="draft-label" hidden>
+          <label id="draft-label" for="draft">Ваш черновик</label>
+          <textarea id="draft" rows="9" maxlength="1600" aria-describedby="draft-hint" autocomplete="off" spellcheck="false"></textarea>
+          <p id="draft-hint">Текст можно поправить здесь. При изменении параметров черновик будет составлен заново.</p>
+          <div class="draft-actions">
+            <button id="copy-button" class="button cream" type="button">Скопировать<svg aria-hidden="true" class="icon"><use href="#copy"/></svg></button>
+            <button id="edit" type="button">Изменить параметры</button>
+          </div>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+    <section class="shell section split faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Частые <br>вопросы</h2>
+      <div>
+        <details>
+          <summary>С чего начать, если участка ещё нет?</summary>
+          <p>С примерной площади дома, числа спален и пожеланий к двору. Так проще оценить, поместятся ли на участке сам дом, парковка и терраса.</p>
+        </details>
+        <details>
+          <summary>Можно ли изменить планировку?</summary>
+          <p>Да, это отправная точка. В черновике заявки добавьте пожелания, например отдельную гардеробную, кабинет или выход из кухни в сад.</p>
+        </details>
+        <details>
+          <summary>От чего зависит стоимость?</summary>
+          <p>От площади и конструкции дома, условий на участке, материалов и степени готовности. Для сравнения смет проверьте, включены ли доставка, фундамент, коммуникации и отделка.</p>
+        </details>
+        <details>
+          <summary>Что такое тёплый контур?</summary>
+          <p>В этом примере это фундамент, стены, кровля, утепление, окна и наружные двери. Инженерные системы и внутренняя отделка считаются отдельно.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="shell">
+      <div class="footer-invite">
+        <div>
+          <p class="kicker">MATVEY DIGITAL</p>
+          <h2>Сайт для вашего бизнеса</h2>
+          <p>Я Матвей, разработчик этого сайта. Бесплатно подготовлю прототип, чтобы вы оценили дизайн и идею до заказа. Разработка оплачивается отдельно, условия обсудим лично.</p>
+        </div>
+        <a class="button clay" href="https://t.me/matveydigital_studio" rel="noopener noreferrer" target="_blank">Получить бесплатное демо<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="footer-last">
+        <p>«Контур» — демонстрационный проект. Компания вымышленная, изображения иллюстративные. Сайт не принимает заказы на строительство.</p>
+        <a id="back-home" href="../index.html"><svg aria-hidden="true" class="icon back"><use href="#forward"/></svg>Портфолио Матвея</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

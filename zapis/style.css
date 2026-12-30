@@ -1,0 +1,276 @@
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --ink: #26241f;
+  --muted: #69665e;
+  --accent: #b64621;
+  --orange: #a63b17;
+  --tint: #fbefe6;
+  --line: #dedbd2;
+  --edge: #d3cfc5;
+  --serif: 'Lora', Georgia, serif;
+  --step: clamp(16px, 1.75vw, 26px);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, figure, dl, dd { margin: 0 }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.48 'Onest', Arial, sans-serif;
+  letter-spacing: -.018em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html:has(dialog[open]) { overflow: hidden }
+[hidden], .icons { display: none !important }
+button, a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button {
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  transition: background-color .18s, color .18s, border-color .18s, opacity .18s;
+}
+button:disabled { cursor: default }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px }
+[tabindex="-1"]:focus { outline: none }
+button:active:not(:disabled), .cta:active { opacity: .76 }
+svg { flex: none; width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+img { display: block; max-width: 100%; object-fit: cover }
+.skip { position: fixed; top: 5px; left: 8px; z-index: 3; color: white; background: var(--orange); padding: 10px 20px; transform: translateY(-165%) }
+.skip:focus { transform: none }
+.frame { width: min(89%, 1320px); margin-inline: auto }
+header { border-bottom: 1px solid var(--line) }
+.bar, .brand, .bar nav, nav button, .row, .pagination, .stepper, .primary, .cta, .author, .edit-row, .inline-actions, .entry .summary-title { display: flex; align-items: center }
+.bar { min-height: 92px }
+.brand { font: 600 29px/1.1 var(--serif); letter-spacing: -.055em; gap: 12px }
+.brand img { margin-top: -3px }
+.location { margin-left: 32px; color: var(--muted); font-size: 15px }
+.bar nav { margin-left: auto; gap: 40px }
+nav button { min-height: 46px; gap: 10px; font-size: 15px; font-weight: 500 }
+nav button svg { width: 20px; height: 20px }
+#count { font-size: 12px; min-width: 22px; line-height: 22px; padding-inline: 5px; border-radius: 20px; color: #fff; background: var(--accent) }
+main { padding-block: clamp(35px, 3.8vw, 64px) clamp(60px, 5vw, 88px) }
+.layout { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 5.85%; align-items: start }
+.photograph { width: 100%; display: block; position: relative; overflow: hidden; background: #e7e2db; cursor: zoom-in; border-radius: 3px }
+.photograph img { width: 100%; height: auto; aspect-ratio: 1.25; transition: transform .6s cubic-bezier(.2,.6,.4,1) }
+.enlarge, .close, .pagination button, .stepper button, .success-sign { display: grid; place-items: center }
+.enlarge, .close { position: absolute; width: 44px; height: 44px; border-radius: 50%; background: var(--paper); color: var(--ink); z-index: 1 }
+.enlarge { bottom: 20px; right: 20px }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
+.choices button { min-width: 0; border-bottom: 2px solid var(--line); display:flex; text-align: left; align-items: center; gap: 16px; padding-block: 22px; position:relative }
+.choices button[aria-pressed=true] { border-color: var(--accent) }
+.choices img { width: clamp(50px, 5.2vw, 78px); height: auto; aspect-ratio: 1.24; border-radius: 2px }
+.choices span, .row h2 { font-size: 18px; font-weight: 550; line-height: 1.3; letter-spacing: -.03em }
+.choices small { display: block; font-size: 14px; letter-spacing: -.017em; font-weight: 400; color: var(--muted); margin-top: 5px }
+.choices i { margin-left: auto; margin-right: 4px; background: transparent; border: 1px solid #a6a195; border-radius: 50%; width: 17px; height: 17px; flex: none }
+.choices [aria-pressed=true] i { border-color: var(--accent); background: var(--accent); box-shadow: inset 0 0 0 3px var(--paper) }
+#features { font-size: 14px; margin-top: 19px; color: var(--muted) }
+.selector { font-variant-numeric: tabular-nums }
+h1, dialog h2, footer h2 { font-family: var(--serif); font-weight: 500; line-height: 1.12; letter-spacing: -.052em }
+h1 { font-size: clamp(37px, 3.8vw, 56px); margin: -4px 0 var(--step) }
+.row, .edit-row { justify-content: space-between }
+.pagination { gap: 2px; margin-right: -6px }
+.pagination button, .stepper button { width: 41px; height: 41px; border-radius: 3px }
+.pagination button:disabled, .stepper button:disabled { color: #bbb6ac }
+.calendar-top { margin-bottom: 10px }
+.days, .slots { display: grid; gap: 9px }
+.days { grid-template-columns: repeat(7,minmax(0,1fr)) }
+.slots { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.days button, .slots button { border: 1px solid var(--edge); border-radius: 5px; font-weight: 500 }
+.days button { font-size: 20px; height: clamp(65px, 5.3vw, 78px); line-height: 1.2 }
+.days small { display: block; font-size: 13px; font-weight: 450; margin-bottom: 6px; color: var(--muted) }
+.slots button { font-size: 16px; height: clamp(43px, 3.2vw, 48px) }
+.days [aria-pressed=true], .slots [aria-pressed=true] { background: var(--accent); border-color: var(--accent); color:white }
+.days [aria-pressed=true] small { color: white }
+.days button:disabled, .slots button:disabled { color: #938f86; border-color: transparent; background: #f0eee8; text-decoration: line-through; text-decoration-thickness: 1px }
+.duration { padding-block: calc(var(--step) * .78); margin-block: calc(var(--step) * 1.03) var(--step); border-block: 1px solid var(--line) }
+.stepper { border: 1px solid var(--edge); border-radius: 5px }
+.stepper button svg { width: 18px }
+.stepper output { font-weight: 500; min-width: 73px; text-align: center; font-size: 16px }
+.time-top { margin-bottom: 15px }
+.time-top span, .notice, .under { font-size: 14px; color: var(--muted) }
+#status, #issues, .edit-row { color: #812e11; background: var(--tint); padding: 14px 18px; border-left: 2px solid var(--accent); font-size: 15px }
+#status { margin-top: 14px }
+#issues, .edit-row { margin-bottom: 20px }
+.edit-row { gap: 15px }
+.under { text-decoration: underline; text-underline-offset: 4px; min-height: 32px; color: var(--orange); flex: none }
+#more { display: none }
+.primary, .cta { min-height: 58px; border-radius: 5px; gap: 14px; background: var(--accent); color: #fff; font-weight: 550; font-size: 17px; padding-inline: 22px; justify-content: center }
+.primary { width: 100%; margin-top: calc(var(--step) * 1.2) }
+.primary:disabled { opacity: .55 }
+.primary svg, .cta svg { transition: transform .18s }
+#proceed { justify-content: flex-start }
+#price { margin-left: auto }
+.notice { display: flex; align-items: flex-start; gap: 8px; margin-top: 17px; line-height: 1.42 }
+.notice svg { width: 18px; height: 18px; margin-top: 1px }
+footer { border-top: 1px solid var(--line); background: #f2f0e9 }
+.foot { padding-block: 60px; display: flex; align-items: center; gap: 36px; justify-content: space-between }
+.author { font-weight: 650; letter-spacing: .12em; font-size: 13px; width: fit-content; gap: 5px }
+.author svg { width: 18px }
+footer h2 { font-size: clamp(28px,2.4vw,36px); margin-block: 16px }
+footer p { color: var(--muted); max-width: 590px; text-wrap: pretty; margin-top: 12px }
+.promo { flex: none; width: 336px }
+.cta { font-size: 16px; background: var(--ink); transition: background-color .2s }
+.promo p, footer p + p { font-size: 14px }
+dialog { width: min(490px, calc(100vw - 32px)); max-width: 100%; max-height: calc(100dvh - 40px); overflow: auto; border: 0; color: inherit; background: var(--paper); border-radius: 8px; padding: 35px; overscroll-behavior: contain }
+dialog::backdrop { background: rgb(26 21 16 / 54%) }
+.close { top: 14px; right: 14px }
+.close svg { width: 24px; height: 24px }
+dialog h2 { font-size: 32px; margin: 0 25px 20px 0; line-height: 1.16 }
+dialog h3 { font-size: 18px; font-weight: 550; letter-spacing: -.03em; margin-top: 20px }
+dialog p { color: var(--muted); font-size: 15px; margin-top: 7px; text-wrap: pretty }
+dialog .primary { min-height: 52px; margin-top: 24px; font-size: 16px }
+dialog .under { display: block; margin-inline: auto; margin-top: 12px; min-height: 36px; padding-inline: 12px }
+dialog .photo-title { font-family: var(--serif); line-height: 1.15; font-weight: 500; font-size: 19px; letter-spacing: -.03em }
+dialog.lightbox { width: min(1080px, calc(100vw - 32px)); overflow: hidden; border-radius: 3px; border: 0; padding: 0; background: transparent }
+.lightbox .close { top: 12px; right: 12px }
+.lightbox img { width: 100%; height: auto; max-height: calc(100dvh - 42px); object-fit: contain }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.entry { padding-block: 18px; border-block: 1px solid var(--line); margin-block: 18px }
+.entry + .entry { margin-top: -19px }
+.summary-title { display: flex; gap: 14px; align-items: center }
+.summary-title img { width: 72px; height: 58px; border-radius: 3px }
+.summary-title p { font-size: 14px; margin-top: 3px }
+.entry dl { display: grid; grid-template-columns: auto 1fr; gap: 6px; margin-top: 15px; font-size: 15px }
+.entry dt { color: var(--muted) }
+.entry dd { text-align: right; font-weight: 500 }
+.inline-actions { gap: 24px; margin-top: 8px }
+.inline-actions button.under { margin: 0; padding-inline: 0 }
+.inline-actions button + button { color: var(--muted) }
+.success-sign { width: 40px; height: 40px; margin-bottom: 15px; border-radius: 50%; color: var(--orange); background: #f2e3d6 }
+.success-sign svg { width: 25px; height: 25px }
+@media (hover: hover) {
+  nav button:hover, .under:hover, .author:hover { color: var(--orange) }
+  .under:hover { text-decoration-thickness: 2px }
+  .choices button:hover { border-color: var(--accent) }
+  .photograph:hover img { transform: scale(1.025) }
+  .slots button:not(:disabled,[aria-pressed=true]):hover, .days button:not(:disabled,[aria-pressed=true]):hover { background: var(--tint); border-color: var(--accent) }
+  .pagination button:not(:disabled):hover, .stepper button:not(:disabled):hover, .close:hover { background: #edeae2 }
+  .primary:not(:disabled):hover, .cta:hover { background: #963612 }
+  .primary:not(:disabled):hover svg { transform: translateX(3px) }
+  .cta:hover svg { transform: translate(2px,-2px) }
+}
+@media (max-width: 1180px) {
+  .frame { width: 92% }
+  .layout { gap: 4%; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr) }
+  .choices { gap: 18px }
+  .choices button { gap: 12px; padding-block: 18px }
+  .choices span, .row h2 { font-size: 17px }
+  .choices small { font-size: 13px }
+  .days, .slots { gap: 7px }
+  .bar { min-height: 80px }
+  .photograph img { aspect-ratio: 1.08 }
+  .notice { font-size: 13px }
+}
+@media (max-width: 1000px) {
+  .choices i { display: none }
+  .choices { gap: 10px }
+  .choices button { gap: 9px }
+  .choices span { font-size: 16px }
+  .photograph img { aspect-ratio: .94; object-position: 44% 50% }
+  .choices small { font-size: 12px }
+  #features { margin-top: 14px }
+  .promo { width: 312px }
+  .foot { gap: 24px }
+  .brand { font-size: 26px; gap: 9px }
+  .brand img { width: 44px }
+  .bar nav { gap: 28px }
+  .location { font-size: 14px; margin-left: 22px }
+  .duration { margin-block: 18px; padding-block: 14px }
+}
+@media (min-width: 1181px) and (max-height: 820px) {
+  :root { --step: 20px }
+  .bar { min-height: 72px }
+  main { padding-block: 35px 48px }
+  .photograph img { aspect-ratio: 1.33 }
+  .choices button { padding-block: 17px }
+}
+@media (max-width: 850px) {
+  .layout { display: block }
+  .frame { width: min(91%, 670px) }
+  .location, #features { display: none }
+  .bar { min-height: 70px }
+  .photograph img { aspect-ratio: 2; object-position: 50% 49% }
+  .slots { grid-template-columns: repeat(6,minmax(0,1fr)) }
+  .slots button { height: 45px }
+  .primary { margin-top: 16px }
+  .duration { margin-block: 14px; padding-block: 11px }
+  .choices { gap: 18px }
+  .choices button { padding-block: 14px; gap: 12px }
+  .choices span { font-size: 18px }
+  .choices img { width: 64px }
+  .choices small { font-size: 14px }
+  .choices i { display: block }
+  h1 { margin-top: 22px; font-size: 40px; margin-bottom: 10px }
+  .foot { display: block; padding-block: 40px }
+  .promo { margin-top: 28px; width: min(355px,100%) }
+  main { padding-block: 18px 44px }
+  .notice { font-size: 14px }
+}
+@media (max-width: 600px) {
+  .frame { width: calc(100% - 36px) }
+  .bar { min-height: 60px }
+  .brand { font-size: 21px; gap: 7px }
+  .brand img { width: 34px; margin-top: -1px }
+  #about { display: none }
+  nav button { font-size: 13px; gap: 6px }
+  #count { font-size: 11px; min-width: 19px; line-height: 19px; padding-inline: 4px }
+  nav button svg { width: 17px; height: 17px }
+  main { padding-block: 15px 28px }
+  .photograph img { aspect-ratio: 1.77; object-position: 50% 55% }
+  .enlarge { width: 35px; height: 35px; bottom: 12px; right: 12px }
+  .enlarge svg { width: 18px; height: 18px }
+  .choices { gap: 13px }
+  .choices button { gap: 9px; padding-block: 12px }
+  .choices span { font-size: 15px }
+  .choices img { width: 44px; height: 40px }
+  .choices i { display: none }
+  .choices [aria-pressed=true] span { color: var(--orange) }
+  .choices small { font-size: 12px; margin-top: 3px }
+  h1 { font-size: clamp(27px,8.35vw,38px); margin: 19px 0 7px }
+  .row h2 { font-size: 16px }
+  .calendar-top { margin-bottom: 5px }
+  .days, .slots { gap: 6px }
+  .days button { height: 58px; font-size: 17px }
+  .days small { font-size: 12px; margin-bottom: 4px }
+  .duration { margin-block: 12px; padding-block: 10px }
+  .stepper output { min-width: 54px; font-size: 14px }
+  .stepper button { width: 39px; height: 38px }
+  .time-top { margin-bottom: 10px }
+  .time-top span { font-size: 12px }
+  .slots button { height: 43px; font-size: 14px }
+  .primary { min-height: 52px; margin-top: 17px; padding-inline: 17px; gap: 10px; font-size: 16px }
+  .notice { margin-top: 13px; font-size: 13px }
+  #more { display: block; margin-top: 21px }
+  .edit-row { display: block; font-size: 14px }
+  .edit-row button { display: block; margin-top: 4px }
+  .foot { padding-block: 32px }
+  footer p { font-size: 15px }
+  .cta { justify-content: space-between; font-size: 15px; min-height: 52px; padding-inline: 16px }
+  dialog { padding: 25px 21px }
+  dialog h2 { font-size: 27px }
+  .close { right: 8px; top: 9px }
+  .entry dl, dialog p { font-size: 14px }
+  .entry dd { font-variant-numeric: tabular-nums }
+}
+@media (max-width: 365px) {
+  .frame { width: calc(100% - 28px) }
+  .brand { font-size: 19px; gap: 5px }
+  .brand img { width: 30px }
+  .choices { gap: 10px }
+  .choices img { width: 34px; height: 37px }
+  .choices span { font-size: 14px }
+  .choices small { font-size: 11px }
+  .days, .slots { gap: 4px }
+  .slots button { font-size: 13px }
+  nav button { font-size: 12px; gap: 4px }
+  .time-top span { font-size: 11px }
+  .row h2 { font-size: 15px }
+  .cta { font-size: 14px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,*::before,*::after { transition: none !important; scroll-behavior: auto !important }
+}
