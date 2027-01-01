@@ -251,4 +251,5 @@ dialog::backdrop{background:rgb(2 5 10/.8)}
 @media(min-width:1161px){
   :root{--gutter:clamp(48px,4.2vw,96px)}
   .wrap{width:min(calc(100% - var(--gutter)*2),2160px)}
+  #mark{margin-right:calc(-1 * var(--gutter) * .35)}
 }
