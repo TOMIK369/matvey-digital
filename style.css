@@ -246,3 +246,9 @@ dialog::backdrop{background:rgb(2 5 10/.8)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .case:hover .screen img{transform:none}
 }
+
+/* More breathing room for the portfolio on wide desktop displays. */
+@media(min-width:1161px){
+  :root{--gutter:clamp(48px,4.2vw,96px)}
+  .wrap{width:min(calc(100% - var(--gutter)*2),2160px)}
+}
