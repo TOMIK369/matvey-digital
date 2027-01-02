@@ -1,0 +1,119 @@
+/* Loaded only when a visitor requests the walk. */
+#tour-hud {pointer-events:none;user-select:none;-webkit-user-select:none}
+#tour-map,#tour-stick {pointer-events:auto;position:absolute;bottom:var(--lo)}
+#tour-map {
+  right:var(--rt);padding:12px 14px 11px;background:var(--paper);color:var(--ink);
+  box-shadow:0 3px 21px #1e19102b;border-radius:3px;
+  min-width:154px;width:clamp(174px,14vw,244px)
+}
+#tour-map span {display:flex;align-items:center;justify-content:space-between;font-size:clamp(13px,1vw,17px);font-weight:500;gap:4px;padding-top:8px;letter-spacing:-.02em}
+#tour-map span .ic {color:var(--brick)}
+#mini {width:100%;height:clamp(78px,11vh,137px)}
+#tour-instructions {
+  position:absolute;bottom:var(--lo);left:var(--lt);padding:13px 18px;font-size:clamp(13px,1vw,16px);
+  border-radius:3px;display:flex;flex-wrap:wrap;gap:6px 21px;align-items:center;
+  max-width:min(70%,calc(100% - var(--lt) - var(--rt) - 190px));
+  background:rgb(37 34 28 / 91%);color:var(--paper);line-height:1.4
+}
+#tour-feedback:not(:empty) {
+  position:absolute;bottom:calc(var(--lo) + 1px);left:50%;transform:translateX(-50%);width:max-content;
+  max-width:min(65%,calc(100% - var(--lt) - var(--rt) - 370px));background:rgb(37 34 28 / 96%);
+  color:var(--paper);font-size:clamp(14px,1vw,17px);line-height:1.4;padding:11px 16px;border-radius:3px
+}
+@media (max-width:740px) {
+  #tour-feedback:not(:empty){bottom:40%;max-width:80%}
+}
+#tour-instructions b {font-weight:625;letter-spacing:.04em}
+#tour-stick,.tour-mobile {display:none}
+#tour-stick {
+  --d:clamp(111px,min(22vh,32vw),142px);
+  touch-action:none;left:var(--lt);width:var(--d);height:var(--d);border-radius:50%;
+  background:rgb(40 37 31 / 65%);box-shadow:0 3px 18px #241d1720,inset 0 0 0 1px #ffffff42;cursor:move
+}
+#tour-stick svg {width:100%;height:100%;fill:none;stroke:#ffffffcc;stroke-linecap:round;stroke-width:1.45}
+#tour-stick div {
+  position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:var(--paper);
+  box-shadow:0 2px 6px #231d1345;pointer-events:none
+}
+#tour-stick.active div {background:#fffaf6;box-shadow:0 0 0 3px var(--brick)}
+#tour-guide {
+  --g-pad:clamp(17px,2.4vw,36px);
+  width:min(872px,94vw);max-height:min(90dvh,796px);margin:auto;
+  border-radius:3px;overflow:hidden;flex-direction:column
+}
+#tour-guide[open] {display:flex}
+#tour-guide.keys {width:min(580px,94vw)}
+.guide-head {display:flex;gap:12px;align-items:center;justify-content:space-between;flex:none;padding:17px var(--g-pad);border-bottom:1px solid var(--line)}
+.guide-head h2 {font-size:clamp(22px,2.2vw,34px);line-height:1.12;letter-spacing:-.04em;font-weight:510}
+.guide-head button {height:43px;width:43px;background:var(--sand)}
+.guide-scroll {padding:24px var(--g-pad) var(--g-pad);overflow:auto;overscroll-behavior:contain}
+#guide-plan {display:grid;grid-template-columns:1.25fr 1fr;gap:var(--g-pad);align-items:start}
+.guide-drawing {position:sticky;top:0}
+.guide-levels {display:flex;gap:6px;margin-bottom:16px}
+.guide-levels:empty {display:none}
+.guide-levels button {padding:10px 17px;border-radius:2px;background:var(--sand);font-weight:500;font-size:15px}
+.guide-levels button[aria-pressed=true] {background:var(--ink);color:#fff}
+#big-plan {width:100%;height:clamp(182px,30vh,330px);padding:12px;background:var(--sand)}
+#guide-position {margin-top:11px;font-size:14px;color:var(--sub)}
+.guide-intro {margin-bottom:13px;font-size:15px;color:var(--sub)}
+#guide-rooms {list-style:none;padding:0}
+#guide-rooms button {display:flex;width:100%;gap:10px;justify-content:flex-start;align-items:center;min-height:45px;padding:8px 4px;line-height:1.25;border-top:1px solid var(--line);font-size:15px}
+#guide-rooms button[aria-current] {color:var(--brick);font-weight:580}
+#guide-rooms button span:first-child {font-size:13px;letter-spacing:.01em;width:23px;flex-shrink:0;text-align:center;font-variant-numeric:tabular-nums}
+#guide-rooms button span:last-child {font-size:14px;margin-left:auto;white-space:nowrap;letter-spacing:-.018em}
+#guide-rooms button span:nth-child(2) {overflow-wrap:anywhere}
+#guide-keys dl>div {display:grid;align-items:start;gap:16px;grid-template-columns:.94fr 1.99fr}
+#guide-keys dl>div+div {margin-top:14px}
+#guide-keys dt {font-weight:580}
+#guide-keys dd {font-size:15px;color:var(--sub)}
+#guide-keys p {margin-block:21px;padding-top:17px;border-top:1px solid var(--line)}
+@media(hover:hover){
+ #tour-map:hover {color:var(--brick)}
+ #guide-rooms button:hover {background:var(--sand);color:var(--brick)}
+ .guide-head button:hover,.guide-levels button:hover {color:#fff;background:var(--brick)}
+}
+@media(any-pointer:coarse),(max-width:740px) {
+ .tour-mobile,#tour-stick {display:block}
+ .tour-desk {display:none}
+ #tour-instructions {max-width:none;left:var(--lt);right:var(--rt);bottom:calc(var(--lo) + clamp(111px,min(22vh,32vw),142px) + 22px);width:fit-content;font-size:14px;padding:10px 13px}
+ #tour-map {padding:9px 11px;width:clamp(142px,25vw,199px);min-width:0}
+ #tour-map span {font-size:12px;padding-top:5px}
+ #mini {height:clamp(66px,10vh,108px)}
+}
+@media(max-width:670px) {
+ #tour-guide {max-height:94vh;max-height:94dvh}
+ .guide-head {padding-block:11px}
+ .guide-scroll {padding-top:16px}
+ #guide-plan {grid-template-columns:1fr;gap:15px}
+ .guide-drawing {position:static}
+ #big-plan {height:clamp(168px,30vh,270px)}
+ #guide-keys dl>div {grid-template-columns:1fr;gap:3px}
+ #guide-keys dl>div+div {margin-top:10px}
+ #guide-rooms button {font-size:14px;gap:6px}
+ .guide-levels {margin-bottom:10px}
+ .guide-intro {margin-bottom:7px}
+}
+@media(max-height:500px){
+ #tour-guide {max-height:97dvh}
+ .guide-head {padding-block:6px}
+ .guide-scroll {padding-block:13px}
+ #tour-map {width:142px;min-width:0;padding:7px 10px}
+ #mini {height:60px}
+ #tour-map span {font-size:12px;padding-top:5px}
+ #tour-stick {--d:96px}
+ #tour-instructions {left:calc(var(--lt) + 106px);max-width:calc(100% - var(--lt) - var(--rt) - 260px);bottom:var(--lo);right:auto;padding:8px 11px;font-size:13px}
+ .guide-drawing {position:static}
+}
+@media(max-height:500px) and (max-width:510px) {
+ #tour-instructions {max-width:none;left:var(--lt);right:var(--rt);bottom:calc(var(--lo) + 112px)}
+}
+@media(forced-colors:active){
+ #tour-map,#tour-stick,#tour-instructions,#tour-stick div,.guide-levels button {background:Canvas;color:CanvasText;border:1px solid ButtonText}
+ #tour-stick div {background:ButtonText}
+ .guide-levels button[aria-pressed=true],#guide-rooms button[aria-current] {outline:1px solid Highlight}
+ #mini,#big-plan {forced-color-adjust:none}
+}
+
+#big-plan {cursor:pointer}
+
+#tour-map *,#tour-stick *,.tour-control * {pointer-events:none}
